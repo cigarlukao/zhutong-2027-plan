@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 竹東移居・照顧父親與中高齡發展策略報告</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --primary-text: #ffffff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --primary-text: #ffffff;
+      --success: #34d399;
+      --success-soft: rgba(52, 211, 153, 0.14);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.14);
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 14px 40px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    .container { max-width: 1020px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px; box-shadow: var(--shadow);
+    }
+    .card-highlight { border-color: var(--primary); }
+    .top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+    .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--primary-soft); color: var(--primary); }
+    .badge-success { background: var(--success-soft); color: var(--success); }
+    .badge-warning { background: var(--warning-soft); color: var(--warning); }
+    h1 { margin: 0 0 6px; font-size: 21px; line-height: 1.35; }
+    h2 { margin: 0 0 12px; font-size: 16px; line-height: 1.4; }
+    h3 { margin: 0 0 6px; font-size: 15px; line-height: 1.4; }
+    p { margin: 0; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      appearance: none; border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
+      padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .kpi { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    .kpi-label { font-size: 12px; color: var(--muted); }
+    .kpi-val { font-size: 15px; font-weight: 700; margin: 2px 0; }
+    .c-primary { color: var(--primary); }
+    .c-success { color: var(--success); }
+    .c-warning { color: var(--warning); }
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
+    .tab-btn {
+      white-space: nowrap; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      padding: 9px 15px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .tab-btn[data-active="true"] { background: var(--primary); color: var(--primary-text); border-color: var(--primary); }
+    .section { display: flex; flex-direction: column; gap: 16px; }
+    .hidden { display: none !important; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .subcard { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .track-card {
+      text-align: left; background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px; cursor: pointer; color: var(--text);
+    }
+    .track-card:hover, .track-card[data-active="true"] { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+    .detail-box { margin-top: 12px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 10px 10px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+    ul { margin: 8px 0 0; padding-left: 18px; font-size: 13px; }
+    ul li { margin-bottom: 5px; }
+    .check-list { display: flex; flex-direction: column; gap: 8px; }
+    .check-item {
+      display: flex; align-items: flex-start; gap: 10px; background: var(--surface-alt);
+      border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px; cursor: pointer;
+    }
+    .check-item:hover { border-color: var(--primary); }
+    .check-item input { margin-top: 3px; accent-color: var(--primary); cursor: pointer; }
+    .done-text { text-decoration: line-through; color: var(--muted); }
+    footer { text-align: center; font-size: 12px; color: var(--muted); }
+    @media (max-width: 820px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      h1 { font-size: 19px; }
+    }
+    @media print {
+      body { background: #fff; color: #000; padding: 0; }
+      .actions, .tabs { display: none !important; }
+      .section.hidden { display: flex !important; }
+      .card { box-shadow: none; break-inside: avoid; margin-bottom: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="card">
+      <div class="top-bar">
+        <div>
+          <div class="meta">
+            <span class="badge">2027 移居與照護規劃報告（獨立分享版）</span>
+            <span>對象：Sam Lu（56 歲・資深營運 × AI 實戰）</span>
+            <span>·</span>
+            <span>2026-12-08</span>
+          </div>
+          <h1>2027 竹東移居：區域就業環境、超高齡商機與個人發展策略</h1>
+          <p class="muted">以「照顧 87 歲父親」為首要前提，整合竹東科技東擴紅利、長照 3.0 支援與 55+ 政府補助，規劃低風險高彈性行動藍圖</p>
+        </div>
+        <div class="actions">
+          <button type="button" id="theme-toggle" class="btn">🌙 深色模式</button>
+          <button type="button" onclick="window.print()" class="btn">🖨️ 列印 / 存 PDF</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">竹東區域定位</div>
+          <div class="kpi-val c-primary">科技東擴 × 高齡城鎮</div>
+          <div class="kpi-label">竹科三期 454 公頃＋工研院</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Sam 稀缺核心王牌</div>
+          <div class="kpi-val c-success">營運管理 × AI 落地</div>
+          <div class="kpi-label">10+ 年總經理/特助＋流利英文</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">首要先決條件</div>
+          <div class="kpi-val c-warning">長照 3.0 喘息支援</div>
+          <div class="kpi-label">先騰出每日 4–6 小時彈性</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">55+ 政策後盾</div>
+          <div class="kpi-val">6 萬獎勵 / 200 萬免息</div>
+          <div class="kpi-label">五五就業＋鳳凰貸款前 2 年免息</div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button type="button" data-tab="roadmap" class="tab-btn">📅 2027 落地行動檢核表</button>
+      <button type="button" data-tab="tracks" class="tab-btn">🎯 Sam 專屬 4 大賽道評估</button>
+      <button type="button" data-tab="policy" class="tab-btn">❤️ 父親照護與 55+ 補助</button>
+      <button type="button" data-tab="zhutong" class="tab-btn">🗺️ 竹東就業與產業環境</button>
+    </nav>
+
+    <!-- TAB 1 (DEFAULT): Roadmap -->
+    <section id="tab-roadmap" class="section">
+      <div class="card">
+        <div class="top-bar" style="margin-bottom:10px;">
+          <div>
+            <h2 style="margin-bottom:2px;">📅 2026/12 ➔ 2027 上半年落地行動檢核表（自動存檔）</h2>
+            <p class="muted">搬家、建立父親照護網、市場驗證三階段推進，勾選進度會自動保存在瀏覽器</p>
+          </div>
+          <span id="rm-prog" class="badge">已完成 0 / 8</span>
+        </div>
+        <div id="rm-list" class="check-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 4 Tracks -->
+    <section id="tab-tracks" class="section hidden">
+      <div class="card">
+        <h2>🎯 四大發展路徑評估（點選卡片看詳細切入點與避坑提醒）</h2>
+        <div class="grid-2">
+          <button type="button" data-track="t1" class="track-card">
+            <div class="meta"><span class="badge badge-success">首選推薦 ⭐⭐⭐⭐⭐</span><span>資金風險：極低</span></div>
+            <h3>賽道 1｜在地中小企業「AI 流程與營運特助」顧問</h3>
+            <p class="muted">鎖定竹東／二重埔／竹北餐飲、貿易、長照機構，幫老闆建 SOP、管報與實用網頁工具。</p>
+          </button>
+          <button type="button" data-track="t2" class="track-card">
+            <div class="meta"><span class="badge">高潛力藍海 ⭐⭐⭐⭐</span><span>資金風險：低</span></div>
+            <h3>賽道 2｜「竹科三明治世代」高齡家庭數位管家</h3>
+            <p class="muted">把血壓回診提要、家族基金記帳與長照整理，變成幫忙碌竹科子女照顧長輩的顧問服務。</p>
+          </button>
+          <button type="button" data-track="t3" class="track-card">
+            <div class="meta"><span class="badge">穩健彈性 ⭐⭐⭐⭐</span><span>可領最高 6 萬獎勵</span></div>
+            <h3>賽道 3｜竹東／工研院周邊「彈性／部分工時」專業職</h3>
+            <p class="muted">透過竹北銀髮人才中心媒合外語行政或專案協調兼職，兼顧現金流與照護彈性。</p>
+          </button>
+          <button type="button" data-track="t4" class="track-card">
+            <div class="meta"><span class="badge badge-warning">審慎評估 ⭐⭐⭐</span><span>實體店風險較高</span></div>
+            <h3>賽道 4｜二重埔質感選物／紅酒社群（輕資產版）</h3>
+            <p class="muted">承接竹科家庭消費升級；切忌重資本租店綁死時間，宜採預約制活動或團購試水溫。</p>
+          </button>
+        </div>
+
+        <div class="detail-box">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; align-items:center;">
+            <h3 id="td-title" class="c-primary" style="margin:0;"></h3>
+            <span id="td-fit" class="badge"></span>
+          </div>
+          <p id="td-why" style="font-size:13px;"></p>
+          <div class="grid-2">
+            <div class="subcard" style="background:var(--surface);">
+              <h3 class="c-success" style="font-size:13px;">✅ 第一步怎麼低成本驗證？</h3>
+              <p id="td-first" class="muted"></p>
+            </div>
+            <div class="subcard" style="background:var(--surface);">
+              <h3 class="c-warning" style="font-size:13px;">⚠️ 必須避開的坑</h3>
+              <p id="td-pitfall" class="muted"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>📊 四大賽道快速對照表</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>賽道方向</th><th>照顧父親彈性</th><th>初期資金</th><th>核心變現方式</th><th>善用 Sam 的王牌</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><b>1. 中小企業 AI 營運顧問</b></td><td class="c-success">極高（預約／遠端）</td><td>近乎 0 元</td><td>單案建置費 / 月顧問費</td><td>總經理特助 SOP ＋ AI 網頁實戰</td></tr>
+              <tr><td><b>2. 高齡家庭數位管家</b></td><td class="c-success">高（彈性排程）</td><td>低（工作室）</td><td>家族整理專案 / 工具客製</td><td>照顧 87 歲長輩實務 ＋ 財務/醫療整理</td></tr>
+              <tr><td><b>3. 彈性／兼職專業受僱</b></td><td class="c-primary">中高（部分工時）</td><td>0 元</td><td>固定薪資 ＋ 政府獎勵金</td><td>文藻英文 ＋ 專案與行政管理資歷</td></tr>
+              <tr><td><b>4. 質感選物／品飲社群</b></td><td class="c-warning">中（需無店面）</td><td>低～中</td><td>團購分潤 / 預約活動費</td><td>紅酒代理、IP 食品貿易與活動策劃</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Caregiver & Policy -->
+    <section id="tab-policy" class="section hidden">
+      <div class="card card-highlight">
+        <div class="top-bar" style="margin-bottom:8px;">
+          <h2 style="margin:0;">❤️ 第一優先：87 歲父親的竹東長照 3.0 支援網</h2>
+          <span class="badge">長照申請專線：1966</span>
+        </div>
+        <p class="muted" style="margin-bottom:12px;">搬回竹東第一週即撥打 1966 申請到府評估，合法善用政府資源，先幫自己騰出每天 4–6 小時黃金專注時段：</p>
+        <div class="grid-3">
+          <div class="subcard">
+            <h3 class="c-primary">🏡 居家服務 ＆ 交通接送</h3>
+            <p class="muted">申請居服員協助沐浴、備餐與陪同就醫，大幅降低單打獨鬥的體力消耗。</p>
+          </div>
+          <div class="subcard">
+            <h3 class="c-primary">☀️ 竹東在地日照中心</h3>
+            <p class="muted">例如竹東「誠馨日照」等據點，讓長輩白天社交復能，你則能專心安排投資研究或顧問工作。</p>
+          </div>
+          <div class="subcard">
+            <h3 class="c-primary">🌿 喘息服務 ＆ 智慧輔具</h3>
+            <p class="muted">運用長照 3.0 補助無障礙改善、智慧防跌／量測輔具，以及外出辦事時的短期喘息臨托。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="badge">免費在地諮詢</span>
+          <h3 style="margin-top:8px;">桃竹苗區銀髮人才資源中心</h3>
+          <p class="muted">新竹縣竹北市縣政六路 18 號｜電話 <b>03-558-3456</b>（距竹東約 20 分鐘）。提供免費一對一職涯諮詢與中高齡彈性職缺媒合。</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-success">受僱現金獎勵</span>
+          <h3 style="margin-top:8px;">五五就業促進措施（最高 6 萬）</h3>
+          <p class="muted">55 歲以上離職滿 3 個月，經公立就服機構推介就業滿 90 日可領 <b>3 萬元</b>（最多 2 次共 <b>6 萬元</b>）；<b>部分工時也適用</b>！</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-warning">創業免息後盾</span>
+          <h3 style="margin-top:8px;">微型創業鳳凰貸款（前 2 年免息）</h3>
+          <p class="muted">45–65 歲先上免費 <b>18 小時創業課</b>，免擔保品免保人（9 成 5 信保），行號最高 <b>200 萬</b>（稅籍最高 <b>50 萬</b>），<b>前 2 年利息全額補貼</b>。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Zhutong Environment -->
+    <section id="tab-zhutong" class="section hidden">
+      <div class="grid-2">
+        <div class="card">
+          <span class="badge">引擎 A｜科技東擴紅利（二重埔／工研院）</span>
+          <h3 style="margin-top:8px;">竹科三期加速，竹東升級科技門戶</h3>
+          <ul>
+            <li><b>竹科三期（約 454 公頃）</b>納入「桃竹苗大矽谷計畫」，預期未來再引進約 <b>2 萬名就業人口</b>。</li>
+            <li><b>交通突破</b>：東科路已通車直通竹科，縣府持續推進國道 3 號「二重交流道」與大新竹輕軌規劃。</li>
+            <li><b>消費升級</b>：竹科年輕高所得家庭大量移居二重埔，帶動質感餐飲、生活服務與數位管理需求。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="badge badge-success">引擎 B｜超高齡社會 × 長照 3.0</span>
+          <h3 style="margin-top:8px;">雙峰人口結構創造獨特剛需商機</h3>
+          <ul>
+            <li>竹東同時具備「舊市區高齡人口密集」與「二重埔高薪竹科三明治世代」雙重結構。</li>
+            <li><b>2026 長照 3.0</b> 聚焦醫養合一、智慧照顧輔具、小規模多機能日照與彈性喘息。</li>
+            <li>在地長照機構缺數位管理工具，竹科子女缺可靠夥伴協助打理年邁父母的醫療與財務檔案。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <h2>💡 誠實就業環境評估</h2>
+        <p class="muted">竹東傳統全職職缺多偏向輪班製造、門市服務或研發工程師，對 56 歲且需照顧 87 歲父親的資深經營人才而言，硬投一般全職職缺易遇年齡門檻且時間綁死。改以<b>「中小企業 AI 顧問／高齡家庭數位整理／彈性專案」＋「自有投資理財研究」</b>的組合策略，既保彈性，又能將 30 年商務歷練轉化為不可取代的信任優勢。</p>
+      </div>
+    </section>
+
+    <footer>
+      註：補助金額與申請資格請以勞動部、衛福部 1966 及新竹縣政府最新公告為準｜本頁支援離線開啟、深淺色切換與一鍵存 PDF
+    </footer>
+  </div>
+
+  <script>
+    const themeBtn = document.getElementById('theme-toggle');
+    function setTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      themeBtn.textContent = t === 'dark' ? '☀️ 淺色模式' : '🌙 深色模式';
+      try { localStorage.setItem('zhutong_theme', t); } catch (e) {}
+    }
+    themeBtn.addEventListener('click', () => setTheme((document.documentElement.getAttribute('data-theme') || 'light') === 'dark' ? 'light' : 'dark'));
+    try { if (localStorage.getItem('zhutong_theme') === 'dark') setTheme('dark'); } catch (e) {}
+
+    const tabs = document.querySelectorAll('.tab-btn');
+    const panels = {
+      roadmap: document.getElementById('tab-roadmap'),
+      tracks: document.getElementById('tab-tracks'),
+      policy: document.getElementById('tab-policy'),
+      zhutong: document.getElementById('tab-zhutong')
+    };
+    function openTab(id) {
+      tabs.forEach(t => t.setAttribute('data-active', t.dataset.tab === id ? 'true' : 'false'));
+      Object.entries(panels).forEach(([k, el]) => el.classList.toggle('hidden', k !== id));
+    }
+    tabs.forEach(t => t.addEventListener('click', () => openTab(t.dataset.tab)));
+    openTab('roadmap');
+
+    const TRACKS = {
+      t1: {
+        title: '賽道 1｜在地中小企業「AI 流程與營運特助」顧問',
+        fit: '匹配度：95 / 100',
+        why: '最能把「400 人企業特助／總經理資歷」與「2026 AI 落地做網頁／報表能力」瞬間變現！竹東、二重埔與竹北有大量餐飲、貿易與長照機構，老闆不需要工程師，而是需要聽得懂營運痛點、能幫他們建 SOP 知識庫與數位報表的資深顧問。',
+        first: '帶著剛做好的「2027 個人品牌與作品集網頁」，先從親友或竹東在地店家免費／低價幫 1～2 家解決一個小痛點累積口碑。',
+        pitfall: '切勿一開始就租辦公室或買昂貴軟體；以「2 週輕量單案導入」驗證市場付費意願最安全。'
+      },
+      t2: {
+        title: '賽道 2｜「竹科三明治世代」高齡家庭數位管家',
+        fit: '匹配度：88 / 100',
+        why: '竹東緊鄰竹科，住著高收入卻最沒時間打理年邁父母事務的工程師子女。你親身處理過家族協議、財務帳本、血壓趨勢與一頁式回診提要，這種同理心＋系統整理力極具稀缺價值。',
+        first: '搬回竹東前 3 個月，將照顧父親的「回診提要範本、用藥血壓表、1966 申請紀錄、家庭帳本模板」整理成標準服務包測試迴響。',
+        pitfall: '嚴守專業邊界——定位在「資訊整理、數位建檔與補助引導」，絕不取代醫師、律師或合格照服員。'
+      },
+      t3: {
+        title: '賽道 3｜竹東／工研院周邊「彈性／部分工時」專業職',
+        fit: '匹配度：82 / 100',
+        why: '工研院周邊廠商、竹北外商或協會常需英文流利、懂行政專案控管的彈性／兼職人才；透過公立就服機構媒合還可領取五五就業獎勵。',
+        first: '抵達竹東後預約竹北「桃竹苗區銀髮人才資源中心（03-558-3456）」，帶新版履歷指定篩選部分工時或專案約聘職缺。',
+        pitfall: '入職前確認臨時請假彈性，且須先取得公立就服機構推介卡再報到，才能領獎勵金。'
+      },
+      t4: {
+        title: '賽道 4｜二重埔質感選物／紅酒社群（輕資產版）',
+        fit: '匹配度：70 / 100',
+        why: '二重埔科技家庭對咖啡、紅酒與質感選品需求正爆發，呼應過去代理洋酒、辦品酒會與熊本熊／Disney IP 食品操盤經驗。',
+        first: '先採「零店租模式」與既有咖啡廳異業合作辦小型品飲沙龍，或針對科技社區做精選品團購驗證回購率。',
+        pitfall: '切忌一開始投入重資本簽長約租店，實體工時會與照顧 87 歲父親嚴重衝突；日後若設行號再善用鳳凰貸款前 2 年免息。'
+      }
+    };
+    const tCards = document.querySelectorAll('.track-card');
+    function showTrack(k) {
+      const d = TRACKS[k];
+      tCards.forEach(c => c.setAttribute('data-active', c.dataset.track === k ? 'true' : 'false'));
+      document.getElementById('td-title').textContent = d.title;
+      document.getElementById('td-fit').textContent = d.fit;
+      document.getElementById('td-why').textContent = d.why;
+      document.getElementById('td-first').textContent = d.first;
+      document.getElementById('td-pitfall').textContent = d.pitfall;
+    }
+    tCards.forEach(c => c.addEventListener('click', () => showTrack(c.dataset.track)));
+    showTrack('t1');
+
+    const STEPS = [
+      { id: 'r1', phase: '搬家前（2026/12）', text: '把 2020 履歷升級成「2027 企業營運 × AI 實戰作品集網站」並發佈 GitHub Pages' },
+      { id: 'r2', phase: '搬家前（2026/12）', text: '與家人分享本報告，先取得「搬回竹東＋申請長照 1966 支援」的家庭共識' },
+      { id: 'r3', phase: '抵達第 1 月（2027 Q1）', text: '撥打 1966 申請 87 歲父親長照評估，盤點竹東居服員、日照中心（如誠馨日照）與喘息時數' },
+      { id: 'r4', phase: '抵達第 1 月（2027 Q1）', text: '建立父親專屬「醫療就診＋血壓用藥一頁式檔案」，並劃出自己每日 4 小時黃金專注期' },
+      { id: 'r5', phase: '抵達第 2 月（2027 Q1）', text: '預約拜訪竹北「桃竹苗區銀髮人才資源中心（03-558-3456）」，了解彈性職缺與五五獎勵' },
+      { id: 'r6', phase: '抵達第 2 月（2027 Q1）', text: '實地走訪二重埔、工研院周邊與竹東市區商圈，觀察在地店家痛點與科技家庭需求' },
+      { id: 'r7', phase: '第 3–4 月（2027 Q2）', text: '從賽道 1（中小企業 AI 顧問）或賽道 2（高齡家庭數位整理）挑 1 項做 1～2 個示範案例' },
+      { id: 'r8', phase: '第 4–6 月（2027 Q2）', text: '若決定設個人工作室／行號，報名政府免費 18 小時創業課，解鎖「鳳凰貸款前 2 年免息」' }
+    ];
+    let rmState = {};
+    try { rmState = JSON.parse(localStorage.getItem('zhutong_2027_rm') || '{}'); } catch (e) {}
+    function renderRM() {
+      const done = Object.values(rmState).filter(Boolean).length;
+      document.getElementById('rm-prog').textContent = `已完成 ${done} / ${STEPS.length}`;
+      const el = document.getElementById('rm-list');
+      el.innerHTML = STEPS.map(s => `
+        <label class="check-item">
+          <input type="checkbox" data-rid="${s.id}" ${rmState[s.id] ? 'checked' : ''} />
+          <div>
+            <div class="c-primary" style="font-size:12px; font-weight:700;">${s.phase}</div>
+            <div style="font-size:13px;" class="${rmState[s.id] ? 'done-text' : ''}">${s.text}</div>
+          </div>
+        </label>
+      `).join('');
+      el.querySelectorAll('input').forEach(cb => {
+        cb.addEventListener('change', e => {
+          rmState[e.target.dataset.rid] = e.target.checked;
+          try { localStorage.setItem('zhutong_2027_rm', JSON.stringify(rmState)); } catch (err) {}
+          renderRM();
+        });
+      });
+    }
+    renderRM();
+  </script>
+</body>
+</html>
