@@ -1,4 +1,4 @@
-const CACHE_NAME = "zhutong-2027-pwa-v1";
+const CACHE_NAME = "zhutong-2027-pwa-v2";
 const PRECACHE_URLS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {
